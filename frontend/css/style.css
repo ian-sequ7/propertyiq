@@ -1,0 +1,308 @@
+/* PropertyIQ Styles */
+
+:root {
+    --primary: #0d6efd;
+    --primary-dark: #0a58ca;
+    --dark: #212529;
+    --success: #198754;
+    --warning: #ffc107;
+    --danger: #dc3545;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 4rem 0;
+    min-height: 80vh;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.hero-section .card {
+    background: white;
+    color: var(--dark);
+}
+
+/* Score Preview Illustration */
+.hero-illustration {
+    padding: 2rem;
+}
+
+.score-preview {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.score-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    box-shadow: 0 20px 40px rgba(13, 110, 253, 0.4);
+}
+
+.score-number {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.score-factors {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.factor {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.factor.positive::before {
+    content: "✓ ";
+    color: #4ade80;
+}
+
+.factor.negative::before {
+    content: "✗ ";
+    color: #f87171;
+}
+
+.factor.neutral::before {
+    content: "○ ";
+    color: #fbbf24;
+}
+
+/* Step Numbers */
+.step-number {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 1rem;
+}
+
+/* Analysis Cards */
+.analysis-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 2rem;
+    height: 100%;
+    border-left: 4px solid var(--primary);
+}
+
+.analysis-card h4 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.analysis-card li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.analysis-card li:last-child {
+    border-bottom: none;
+}
+
+.analysis-card li::before {
+    content: "•";
+    color: var(--primary);
+    margin-right: 0.5rem;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    color: white;
+}
+
+/* Preview Modal */
+.preview-score {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.preview-category {
+    font-size: 1.5rem;
+    color: var(--dark);
+}
+
+.preview-factors {
+    list-style: none;
+    padding: 0;
+}
+
+.preview-factors li {
+    padding: 0.75rem;
+    background: #f8f9fa;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+}
+
+/* Results Modal */
+.results-header {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.results-score {
+    font-size: 5rem;
+    font-weight: 700;
+}
+
+.results-recommendation {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.recommendation-strong-buy { background: var(--success); color: white; }
+.recommendation-buy { background: #22c55e; color: white; }
+.recommendation-hold { background: var(--warning); color: var(--dark); }
+.recommendation-caution { background: #f97316; color: white; }
+.recommendation-avoid { background: var(--danger); color: white; }
+
+.component-scores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.component-score {
+    text-align: center;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.component-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.component-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.factors-list {
+    list-style: none;
+    padding: 0;
+}
+
+.factors-list li {
+    padding: 1rem;
+    background: #f8f9fa;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.factor-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.factor-icon.positive { background: #dcfce7; color: var(--success); }
+.factor-icon.negative { background: #fee2e2; color: var(--danger); }
+.factor-icon.neutral { background: #fef3c7; color: #d97706; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 0;
+    }
+
+    .component-scores {
+        grid-template-columns: 1fr;
+    }
+
+    .results-score {
+        font-size: 3.5rem;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.score-circle {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: none;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+}
+
+/* Form Styles */
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
